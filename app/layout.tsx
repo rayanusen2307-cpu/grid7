@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Unbounded } from "next/font/google";
 import "./globals.css";
 
-const font = Unbounded({ subsets: ["cyrillic", "latin"], variable: "--font", display: "swap" });
+// Без preload: на медленной сети шрифт не отбирает канал у первого показа текста
+const font = Unbounded({ subsets: ["cyrillic", "latin"], variable: "--font", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: "GRID 7. Семь спорткаров в одном гараже",
