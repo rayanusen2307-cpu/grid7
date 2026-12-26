@@ -1,0 +1,5 @@
+// Контуры цифр и букв вывески из Unbounded (OFL) в формате three FontLoader. node tools/make-font.mjs <ttf>
+import fs from "node:fs"; import opentype from "opentype.js";
+const b = fs.readFileSync(process.argv[2]), f = opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), glyphs = {}, k = 1000 / f.unitsPerEm, R = (x) => Math.round(x * k);
+for (const ch of "GRID 01234567") { const g = f.charToGlyph(ch); let o = ""; for (const c of g.path.commands) { if (c.type === "Z") continue; o += c.type.toLowerCase() + " "; if (c.type === "C") o = o.slice(0, -2) + `b ${R(c.x)} ${R(c.y)} ${R(c.x1)} ${R(c.y1)} ${R(c.x2)} ${R(c.y2)} `; else if (c.type === "Q") o += `${R(c.x)} ${R(c.y)} ${R(c.x1)} ${R(c.y1)} `; else o += `${R(c.x)} ${R(c.y)} `; } glyphs[ch] = { ha: R(g.advanceWidth), o }; }
+fs.writeFileSync("lib/three/sign-font.json", JSON.stringify({ glyphs, familyName: "Unbounded", ascender: R(f.ascender), descender: R(f.descender), underlinePosition: 0, underlineThickness: 0, boundingBox: { yMin: 0, xMin: 0, yMax: 800, xMax: 1000 }, resolution: 1000, original_font_information: {} }));
